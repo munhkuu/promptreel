@@ -1,0 +1,6 @@
+{"title":"Test reel","music":"playful","world":{"setting":"field","dressing":["trees","fences","hay"],"extras":8,"extras_style":"villagers"},
+ "characters":[{"id":"farmer","name":"Lyman","skin":"#e2b48a","hair":"#3a2a1c","shirt":"#8a6a44","pants":"#4a3f33","hat":"slouch","holding":"rifle"},
+               {"id":"officer","name":"Captain","skin":"#efc9a4","hair":"#2a211b","shirt":"#b0282a","pants":"#1f2b45","hat":"officer"}],
+ "animals":[{"id":"pig","kind":"pig"}],
+ "shots":[{"say":"In eighteen fifty nine, a pig nearly started a war.","camera":"closeup","move":"push_in","cast":[{"who":"farmer","action":"point","mood":"shock"}],"herd":{"animal":"pig","action":"graze","count":3},"stamp":{"text":"1859","sub":"THE PIG WAR","style":"big"},"sfx":"boing"},
+          {"say":"The farmer shot it. The British were furious.","camera":"wide","move":"orbit","location":1,"cast":[{"who":"officer","action":"panic","spot":"left"},{"who":"farmer","action":"talk","spot":"right"}],"props":["cannon","flag"],"effect":"smoke","emphasis":["furious"]}]}

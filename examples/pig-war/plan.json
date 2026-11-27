@@ -1,0 +1,482 @@
+{
+ "title": "The Pig War of 1859",
+ "music": "playful",
+ "world": {
+  "setting": "harbour",
+  "dressing": [
+   "pines",
+   "fences",
+   "houses",
+   "tents",
+   "boats",
+   "crates",
+   "rocks",
+   "flags"
+  ],
+  "extras": 14,
+  "extras_style": "soldiers",
+  "extras_color": "#5a6475",
+  "clouds": true,
+  "birds": true
+ },
+ "characters": [
+  {
+   "id": "cutlar",
+   "name": "Lyman Cutlar",
+   "skin": "#e0ac85",
+   "hair": "#6b4226",
+   "shirt": "#b5392f",
+   "pants": "#4a5a6e",
+   "shoes": "#3a2a1c",
+   "belt": "#2e2016",
+   "hat": "slouch",
+   "hat_color": "#c99a4b",
+   "beard": "#6b4226",
+   "holding": "rifle"
+  },
+  {
+   "id": "company_man",
+   "name": "Company official",
+   "skin": "#efc3a4",
+   "hair": "#3b2b20",
+   "shirt": "#26272d",
+   "pants": "#55504a",
+   "collar": "#f2eee4",
+   "hat": "top_hat",
+   "hat_color": "#17171b",
+   "glasses": true,
+   "holding": "briefcase"
+  },
+  {
+   "id": "us_officer",
+   "name": "American officer",
+   "skin": "#d9a078",
+   "hair": "#2f2118",
+   "shirt": "#1f3a6e",
+   "pants": "#7f9cc4",
+   "collar": "#d9b44a",
+   "belt": "#e8e0c8",
+   "shoes": "#151515",
+   "hat": "officer",
+   "hat_color": "#16294f",
+   "holding": "sword"
+  },
+  {
+   "id": "redcoat",
+   "name": "British soldier",
+   "skin": "#f0c6a8",
+   "hair": "#8a5a30",
+   "shirt": "#c0262c",
+   "pants": "#1d1f2b",
+   "collar": "#f4efe2",
+   "belt": "#f4efe2",
+   "shoes": "#111111",
+   "hat": "bearskin",
+   "hat_color": "#161616",
+   "holding": "rifle"
+  },
+  {
+   "id": "admiral",
+   "name": "British admiral",
+   "skin": "#e8b999",
+   "hair": "#c9c9c9",
+   "shirt": "#14224a",
+   "pants": "#f1ede0",
+   "collar": "#e0b840",
+   "belt": "#e0b840",
+   "shoes": "#101010",
+   "hat": "bicorne",
+   "hat_color": "#101522",
+   "beard": "#d4d4d4",
+   "scale": 1.1
+  }
+ ],
+ "animals": [
+  {
+   "id": "pig",
+   "kind": "pig",
+   "color": "#f0a0a8"
+  }
+ ],
+ "shots": [
+  {
+   "say": "On the fifteenth of June, eighteen fifty-nine, a pig was shot,",
+   "location": 0,
+   "camera": "low_hero",
+   "move": "push_in",
+   "cast": [
+    {
+     "who": "cutlar",
+     "action": "point",
+     "mood": "shock",
+     "spot": "left"
+    }
+   ],
+   "herd": {
+    "animal": "pig",
+    "action": "stand",
+    "count": 1
+   },
+   "props": [
+    "crops",
+    "fence"
+   ],
+   "effect": "flash",
+   "stamp": {
+    "text": "15 JUNE 1859",
+    "style": "big"
+   },
+   "emphasis": [
+    "pig",
+    "shot"
+   ],
+   "sfx": "thud"
+  },
+  {
+   "say": "and Britain and America nearly went to war over it.",
+   "location": 3,
+   "camera": "wide",
+   "move": "pan_right",
+   "cast": [
+    {
+     "who": "redcoat",
+     "action": "march",
+     "spot": "left"
+    },
+    {
+     "who": "us_officer",
+     "action": "point",
+     "spot": "right"
+    }
+   ],
+   "props": [
+    "cannon",
+    "cannon",
+    "flag"
+   ],
+   "effect": "smoke",
+   "stamp": {
+    "text": "WAR OVER A PIG?",
+    "style": "mid"
+   },
+   "emphasis": [
+    "Britain",
+    "America",
+    "war"
+   ]
+  },
+  {
+   "say": "It happened on San Juan Island, between Vancouver Island and what's now Washington State.",
+   "location": 1,
+   "camera": "establishing",
+   "move": "orbit",
+   "props": [
+    "boat",
+    "tree",
+    "rock",
+    "sign"
+   ],
+   "effect": "none",
+   "stamp": {
+    "text": "SAN JUAN ISLAND",
+    "sub": "Pacific Northwest",
+    "style": "white"
+   },
+   "emphasis": [
+    "San",
+    "Juan",
+    "Island"
+   ]
+  },
+  {
+   "say": "Both nations claimed it. An American farmer, Lyman Cutlar,",
+   "location": 0,
+   "camera": "medium",
+   "move": "push_in",
+   "cast": [
+    {
+     "who": "cutlar",
+     "action": "stand",
+     "mood": "smile",
+     "spot": "center"
+    }
+   ],
+   "props": [
+    "flag",
+    "crops",
+    "fence",
+    "hay"
+   ],
+   "stamp": {
+    "text": "LYMAN CUTLAR",
+    "sub": "American farmer",
+    "style": "mid"
+   },
+   "emphasis": [
+    "claimed",
+    "Lyman",
+    "Cutlar"
+   ]
+  },
+  {
+   "say": "found a pig eating his potatoes. He shot it.",
+   "location": 0,
+   "camera": "over_shoulder",
+   "move": "shake",
+   "cast": [
+    {
+     "who": "cutlar",
+     "action": "fight",
+     "mood": "shock",
+     "spot": "front"
+    }
+   ],
+   "herd": {
+    "animal": "pig",
+    "action": "graze",
+    "count": 1
+   },
+   "props": [
+    "crops",
+    "crops",
+    "fence"
+   ],
+   "effect": "flash",
+   "emphasis": [
+    "potatoes",
+    "shot"
+   ],
+   "sfx": "drum"
+  },
+  {
+   "say": "It belonged to the British Hudson's Bay Company.",
+   "location": 2,
+   "camera": "closeup",
+   "move": "static",
+   "cast": [
+    {
+     "who": "company_man",
+     "action": "talk",
+     "mood": "shock",
+     "spot": "center"
+    }
+   ],
+   "props": [
+    "crate",
+    "barrel",
+    "sign"
+   ],
+   "stamp": {
+    "text": "HUDSON'S BAY CO.",
+    "sub": "The pig's owner",
+    "style": "white"
+   },
+   "emphasis": [
+    "British",
+    "Company"
+   ]
+  },
+  {
+   "say": "Cutlar offered to pay, but they couldn't agree on a price.",
+   "location": 2,
+   "camera": "medium",
+   "move": "pan_left",
+   "cast": [
+    {
+     "who": "cutlar",
+     "action": "talk",
+     "mood": "sad",
+     "spot": "left"
+    },
+    {
+     "who": "company_man",
+     "action": "point",
+     "mood": "shock",
+     "spot": "right"
+    }
+   ],
+   "props": [
+    "table",
+    "chest",
+    "barrel"
+   ],
+   "emphasis": [
+    "pay",
+    "price"
+   ]
+  },
+  {
+   "say": "British officials threatened arrest. American soldiers landed. Britain sent warships.",
+   "location": 3,
+   "camera": "wide",
+   "move": "pull_out",
+   "cast": [
+    {
+     "who": "company_man",
+     "action": "point",
+     "spot": "back_left"
+    },
+    {
+     "who": "us_officer",
+     "action": "march",
+     "spot": "center"
+    },
+    {
+     "who": "redcoat",
+     "action": "march",
+     "spot": "right"
+    }
+   ],
+   "props": [
+    "boat",
+    "boat",
+    "boat",
+    "cannon",
+    "tent"
+   ],
+   "emphasis": [
+    "arrest",
+    "soldiers",
+    "warships"
+   ],
+   "sfx": "whoosh"
+  },
+  {
+   "say": "By late August, a few hundred Americans faced more than two thousand British.",
+   "location": 3,
+   "camera": "overhead",
+   "move": "orbit",
+   "cast": [
+    {
+     "who": "us_officer",
+     "action": "stand",
+     "mood": "shock",
+     "spot": "left"
+    },
+    {
+     "who": "redcoat",
+     "action": "march",
+     "spot": "right"
+    }
+   ],
+   "props": [
+    "cannon",
+    "cannon",
+    "tent",
+    "boat",
+    "flag"
+   ],
+   "effect": "dusk",
+   "stamp": {
+    "text": "HUNDREDS vs 2,000+",
+    "sub": "Late August 1859",
+    "style": "big"
+   },
+   "emphasis": [
+    "hundred",
+    "two",
+    "thousand"
+   ]
+  },
+  {
+   "say": "A British admiral refused to escalate over a squabble about a pig.",
+   "location": 4,
+   "camera": "low_hero",
+   "move": "push_in",
+   "cast": [
+    {
+     "who": "admiral",
+     "action": "talk",
+     "mood": "normal",
+     "spot": "center"
+    },
+    {
+     "who": "redcoat",
+     "action": "stand",
+     "spot": "back_right"
+    }
+   ],
+   "props": [
+    "boat",
+    "flag",
+    "crate"
+   ],
+   "emphasis": [
+    "admiral",
+    "refused",
+    "pig"
+   ]
+  },
+  {
+   "say": "The standoff cooled, but both sides stayed for twelve years.",
+   "location": 1,
+   "camera": "establishing",
+   "move": "pan_right",
+   "cast": [
+    {
+     "who": "us_officer",
+     "action": "sit",
+     "spot": "left"
+    },
+    {
+     "who": "redcoat",
+     "action": "sit",
+     "spot": "right"
+    }
+   ],
+   "props": [
+    "campfire",
+    "tent",
+    "tent",
+    "flag",
+    "flag"
+   ],
+   "effect": "night",
+   "stamp": {
+    "text": "12 YEARS",
+    "sub": "Both sides stayed",
+    "style": "big"
+   },
+   "emphasis": [
+    "twelve",
+    "years"
+   ]
+  },
+  {
+   "say": "The only casualty was still the pig.",
+   "location": 0,
+   "camera": "closeup",
+   "move": "push_in",
+   "cast": [
+    {
+     "who": "cutlar",
+     "action": "sad",
+     "mood": "sad",
+     "spot": "back_left"
+    }
+   ],
+   "herd": {
+    "animal": "pig",
+    "action": "stand",
+    "count": 1
+   },
+   "props": [
+    "sign",
+    "crops",
+    "fence"
+   ],
+   "effect": "sepia",
+   "stamp": {
+    "text": "CASUALTIES: 1",
+    "sub": "The pig",
+    "style": "mid"
+   },
+   "emphasis": [
+    "only",
+    "casualty",
+    "pig"
+   ],
+   "sfx": "bell"
+  }
+ ]
+}

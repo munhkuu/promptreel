@@ -1,0 +1,28 @@
+# Copy to promptreel.toml and change what you need. Every key is optional.
+
+[llm]
+backend = "anthropic"            # anthropic | openai | claude-cli
+model = "claude-sonnet-5-5"
+# backend = "openai"             # any OpenAI-compatible endpoint, e.g. a local Ollama:
+# model = "llama3.1"
+# base_url = "http://localhost:11434/v1"
+
+[script]
+chars_per_second = 14            # ~700 characters for 50 s
+outro = ""                       # e.g. "Follow for more history that sounds fake."
+
+[voice]
+default = "kokoro:am_michael"    # or kokoro:bm_george, kokoro:af_heart, eleven:<voice_id>
+
+[audio]
+music = "synth"                  # synth | none | path/to/your-licensed-track.wav
+music_db_under_voice = 12.0
+sfx_db_under_voice = 18.0
+sfx_min_gap_seconds = 8.0
+
+[video]
+fps = 30
+min_shot_seconds = 1.6
+
+[render]
+quality = "standard"             # draft | standard | high

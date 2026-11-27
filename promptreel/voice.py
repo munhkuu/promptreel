@@ -93,7 +93,7 @@ def fake_tts(text: str, sr: int = 24000):
         parts.append(burst.astype(np.float32))
         words.append({"text": w, "start": t, "end": t + d})
         t += d
-        gap = 0.32 if re.search(r"[.!?]$", w) else 0.14 if re.search(r"[,;:]$", w) else 0.06
+        gap = 0.45 if re.search(r"[.!?]$", w) else 0.14 if re.search(r"[,;:]$", w) else 0.06
         parts.append(np.zeros(int(gap * sr), np.float32))
         t += gap
     return np.concatenate(parts), sr, merge_punct(words)
