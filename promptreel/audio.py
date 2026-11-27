@@ -185,6 +185,15 @@ def fade(x: np.ndarray, sr: int, fin: float, fout: float) -> np.ndarray:
     return x
 
 
+def soft_limit(x: np.ndarray, knee: float = 0.5, ceiling: float = 0.8) -> np.ndarray:
+    """Samples above `knee` are bent smoothly towards `ceiling` (tanh); below the knee nothing changes."""
+    y = x.copy()
+    m = np.abs(y) > knee
+    room = ceiling - knee
+    y[m] = np.sign(y[m]) * (knee + room * np.tanh((np.abs(y[m]) - knee) / room))
+    return y.astype(np.float32)
+
+
 def mix(voice_wav: str | pathlib.Path, words: list[dict], dur: float, cfg: dict, out_dir: str | pathlib.Path,
         mood: str = "playful", sfx: list[tuple[float, str]] = ()) -> dict:
     """Write out_dir/mix.wav (stereo) and out_dir/audio_report.json. The voice is never time-stretched."""
@@ -197,10 +206,10 @@ def mix(voice_wav: str | pathlib.Path, words: list[dict], dur: float, cfg: dict,
     v = np.zeros(n, np.float32)
     v[: min(n, len(voice))] = voice[:n]
     speech = windows_mask(n, sr, speech_spans(words))
+    for _ in range(3):  # gain to target, then soft-limit the voice's rare peaks so the whole mix needn't be turned down
+        v *= 10 ** ((a["voice_rms_dbfs"] - db(power(v[speech]))) / 20)
+        v = soft_limit(v)
     v_db = db(power(v[speech]))
-    gain_v = 10 ** ((a["voice_rms_dbfs"] - v_db) / 20)
-    v *= gain_v
-    v_db = a["voice_rms_dbfs"]
 
     music = np.zeros(n, np.float32)
     msrc = a["music"]
@@ -223,8 +232,8 @@ def mix(voice_wav: str | pathlib.Path, words: list[dict], dur: float, cfg: dict,
     fx_report = []
     for t, kind in kept:
         hit = synth_sfx(kind, sr)[: int(a["sfx_max_seconds"] * sr)]
-        active = hit[np.abs(hit) > 0.05]
-        hit = hit * 10 ** ((v_db - a["sfx_db_under_voice"] - db(power(active))) / 20)
+        active = hit[np.abs(hit) > 0.05 * np.max(np.abs(hit))]
+        hit = hit * 10 ** ((v_db - a["sfx_db_under_voice"] - 0.2 - db(power(active))) / 20)  # 0.2 dB safety margin
         hit = fade(hit, sr, 0.005, 0.05)
         s0 = int(t * sr)
         L = min(len(hit), n - s0)

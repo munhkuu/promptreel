@@ -57,7 +57,7 @@ def captions_html(words: list[dict], shots: list[dict], dur: float) -> str:
 <style>
 {FONT_CSS}
 #captions-root {{ position:absolute; inset:0; }}
-#captions-root .grp {{ position:absolute; left:125px; width:650px; top:1078px; height:170px; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:center;
+#captions-root .grp {{ position:absolute; left:125px; width:650px; top:988px; height:170px; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:center;
   text-align:center; font-family:'Archivo Black', sans-serif; color:#FFFFFF; -webkit-text-stroke:10px #111; paint-order:stroke fill; line-height:1; opacity:0; visibility:hidden; overflow:visible; }}
 #captions-root .w {{ margin:0 0.12em; }}
 #captions-root .em {{ color:#FFD21F; }}
@@ -123,7 +123,7 @@ def index_html(plan: dict, shots: list[dict], words: list[dict], dur: float, cfg
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{dur}" data-width="{v['width']}" data-height="{v['height']}">
-      <canvas id="stage" class="clip" data-start="0" data-duration="{dur}" data-track-index="1" width="{v['width']}" height="{v['height']}"></canvas>
+      <canvas id="stage" class="clip" data-layout-allow-overflow data-start="0" data-duration="{dur}" data-track-index="1" width="{v['width']}" height="{v['height']}"></canvas>
       <div id="vig" class="fx clip" data-start="0" data-duration="{dur}" data-track-index="2" data-layout-ignore></div>
       <div id="dip" class="fx clip" data-start="0" data-duration="{dur}" data-track-index="3" data-layout-ignore></div>
       <div id="flash" class="fx clip" data-start="0" data-duration="{dur}" data-track-index="3" data-layout-ignore></div>

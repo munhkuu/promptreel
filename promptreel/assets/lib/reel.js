@@ -48,7 +48,7 @@ const PROP = {
     for (const s2 of [1, -1]) { const r = put(g, B(w + 0.8, 0.3, 4.3), roof, 0, 5.1, s2 * 1.55); r.rotation.x = s2 * 0.6; } put(g, B(0.8, 1.8, 0.8), m("#6a5a4a"), w / 3, 6, -1); },
   tent: (g) => { for (const s of [-1, 1]) { const p = put(g, B(4.6, 0.12, 4.0), m("#efe8d6"), s * 1.35, 1.7, 0); p.rotation.z = s * 0.9; } put(g, B(0.18, 4.4, 0.18), m("#6a4a2a"), 0, 2.2, 2.0); },
   flag: (g, s = 1, seed = 0) => { put(g, B(0.2, 9, 0.2), m("#c9a440", { metalness: 0.5 }), 0, 4.5, 0); const f = new THREE.Group(); f.position.set(0.1, 7.8, 0); g.add(f);
-    const cols = [["#1f3f8a", "#f4f1ea", "#c8102e"], ["#2f6a3a", "#f4f1ea", "#c8102e"], ["#c8102e", "#f4f1ea", "#1f3f8a"]][seed % 3]; cols.forEach((c, j) => put(f, B(1, 2, 0.08), m(c), 0.5 + j, 0, 0));
+    const cols = [["#c9a440", "#7a1f22"], ["#e8e0c8", "#2c4a8a"], ["#e8e0c8", "#2f6a3a"], ["#7a1f22", "#e8e0c8"]][seed % 4]; cols.forEach((c, j) => put(f, B(3, 1, 0.08), m(c), 1.5, 0.5 - j, 0)); // neutral banners, not national flags
     UPDATERS.push((t) => (f.rotation.y = Math.sin(t * 2.2 + seed) * 0.35)); },
   fence: (g) => { for (let k = 0; k < 5; k++) put(g, B(0.25, 1.6, 0.25), m("#7a5a3a"), k * 1.6 - 3.2, 0.8, 0); for (const y of [0.6, 1.2]) put(g, B(7, 0.18, 0.12), m("#8a6a44"), 0, y, 0); },
   hay: (g) => { put(g, B(1.8, 1.2, 1.2), m("#d6b85a"), 0, 0.6, 0); put(g, B(1.8, 1.2, 1.2), m("#cfae4e"), 0.4, 1.8, 0.1); },
@@ -167,9 +167,11 @@ for (const a of REEL.animals || []) {
 }
 
 // ---------- per-shot props and effects ----------
-const SLOTS = [[-5.5, -2.5], [5.5, -2.5], [-8, -6], [8, -6], [0, -8], [-10, 1], [10, 1], [-3, -11]];
-REEL.shots.forEach((s, i) => { const [sx, sz] = STAGES[s.location % STAGES.length];
-  s._props = (s.props || []).slice(0, 8).map((k, j) => { const g = place(k, sx + SLOTS[j][0], sz + SLOTS[j][1], 1, (hash(i * 9 + j) - 0.5) * 0.8, i * 10 + j); g.visible = false; return g; }); });
+const SLOTS = [[-7.5, -6], [7.5, -6], [-11, -2.5], [11, -2.5], [0, -11], [-4.5, -12.5], [4.5, -12.5], [-12, -9], [12, -9], [0, -15]];
+const CASTPOS = { center: [0, 0], left: [-2.8, 0.4], right: [2.8, 0.4], back_left: [-4.5, -4], back_right: [4.5, -4], front: [0, 2.6] };
+REEL.shots.forEach((s, i) => { const [sx, sz] = STAGES[s.location % STAGES.length], taken = (s.cast || []).map((c) => CASTPOS[c.spot] || CASTPOS.center);
+  const free = SLOTS.filter(([x, z]) => taken.every(([cx, cz]) => Math.hypot(x - cx, z - cz) > 3.5));
+  s._props = (s.props || []).slice(0, free.length).map((k, j) => { const g = place(k === "boat" ? "crate" : k, sx + free[j][0], sz + free[j][1], 1, (hash(i * 9 + j) - 0.5) * 0.8, i * 10 + j); g.visible = false; return g; }); });
 const PUFF = new THREE.IcosahedronGeometry(1, 0);
 const smoke = Array.from({ length: 26 }, (_, i) => { const p = put(S, PUFF, new THREE.MeshStandardMaterial({ color: i % 3 ? "#9a948c" : "#c8c2b8", roughness: 1, flatShading: true }), 0, 0, 0, false); p.visible = false; return p; });
 const fire = put(S, new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: "#ffb347" }), 0, 0, 0, false); fire.visible = false;
@@ -201,7 +203,7 @@ function act(c, a, u, d, t, x, z, yaw0, i, mood) {
     case "sit": c.stool.visible = true; c.stool.position.set(x, 0.5, z - 0.35); stand(c, x, z, yaw0, { sit: 1, ...M("normal") }); break;
     case "fall": { const f = smooth(cl((u - 0.3) / 0.45)); stand(c, x, z, yaw0, { rootPitch: (-Math.PI / 2) * f, rootY: 0.4 * f, armR: -2.0 * f, armL: -1.6 * f, ...M("shock") }); break; }
     case "sleep": stand(c, x, z, yaw0, { rootPitch: -Math.PI / 2, rootY: 0.4, blink: true, breath: Math.sin(t * 1.5) * 0.04, ...M("normal") }); break;
-    case "sad": stand(c, x, z, yaw0, { headPitch: 0.4, armR: 0.05, armL: 0.05, ...M("sad") }); break;
+    case "sad": stand(c, x, z, yaw0, { headPitch: 0.18, armR: 0.05, armL: 0.05, ...M("sad") }); break;
     default: stand(c, x, z, yaw0, { ...M("normal") });
   }
   return [x, z];
@@ -223,15 +225,18 @@ function herd(id, a, u, t, cx, cz, hero, count) {
 
 // ---------- camera ----------
 // [distance, height, look-at height]
-const FRAME = { establishing: [44, 19, 2], wide: [22, 7, 3], medium: [11, 4.6, 3.6], closeup: [5.6, 4.5, 4.4], low_hero: [7.5, 1.3, 4.8], overhead: [6, 30, 0], over_shoulder: [7, 5.2, 4.2] };
+const FRAME = { establishing: [44, 19, 2], wide: [22, 7, 3], medium: [13, 4.8, 3.4], closeup: [8, 3.9, 4.1], low_hero: [9, 1.3, 4.6], overhead: [17, 13, 2], over_shoulder: [7, 5.2, 4.2] };
+function camAz(s, i, k) { // horizontal camera angle for this shot (the lead character turns to face it)
+  const mv = s.move || "static"; let az = (hash(i * 3.1) - 0.5) * 0.9;
+  if (mv === "pan_left") az += 0.35 * k; else if (mv === "pan_right") az -= 0.35 * k; else if (mv === "orbit") az += 0.8 * k - 0.4;
+  return az;
+}
 function camera(s, i, k, focus, hero2) {
-  let [dist, h, ly] = FRAME[s.camera] || FRAME.medium, az = (hash(i * 3.1) - 0.5) * 0.9; const mv = s.move || "static";
-  if (mv === "push_in") dist *= 1 - 0.28 * k; else if (mv === "pull_out") dist *= 0.75 + 0.3 * k; else if (mv === "pan_left") az += 0.35 * k; else if (mv === "pan_right") az -= 0.35 * k;
-  else if (mv === "orbit") az += 0.8 * k - 0.4; else if (mv === "static") dist *= 1 - 0.04 * k;
+  let [dist, h, ly] = FRAME[s.camera] || FRAME.medium; const az = camAz(s, i, k), mv = s.move || "static";
+  if (mv === "push_in") dist *= 1 - 0.2 * k; else if (mv === "pull_out") dist *= 0.75 + 0.3 * k; else if (mv === "static") dist *= 1 - 0.04 * k;
   if (mv === "shake") SHAKES.push([s.t0, 0.25, s.t1 - s.t0, 33]);
   const [fx, fz] = focus;
   if (s.camera === "over_shoulder" && hero2) { const [bx, bz] = hero2, dx = fx - bx, dz = fz - bz, L = Math.hypot(dx, dz) || 1; look([bx - (dx / L) * 2.6 + 1.2, h, bz - (dz / L) * 2.6 + 2], [fx, ly, fz]); return; }
-  if (s.camera === "overhead") { look([fx + 0.5, h, fz + dist], [fx, 0, fz]); return; }
   look([fx + Math.sin(az) * dist, h, fz + Math.cos(az) * dist], [fx, ly, fz]);
 }
 
@@ -252,7 +257,7 @@ function renderAt(t) {
     else stand(c, x, z, Math.atan2(cx - x, cz - z) + Math.sin(t * 0.5 + j) * 0.3, { mouth: j % 2 ? Math.abs(Math.sin(t * 8 + j)) * (Math.sin(t * 1.3 + j) > 0 ? 1 : 0) : 0, headYaw: Math.sin(t * 0.7 + j) * 0.25 }); });
   const used = {}; let hero = [cx, cz], hero2 = null;
   (s.cast || []).forEach((cm, j) => { const c = CAST[cm.who]; if (!c) return; const key = cm.spot || "center", sp = SPOT[key] || SPOT.center, n = (used[key] = (used[key] || 0) + 1) - 1;
-    const x = cx + sp[0] + n * 2.2, z = cz + sp[1] + n * 0.6, yaw0 = Math.atan2(-sp[0] * 0.35, 1) + (hash(i + j) - 0.5) * 0.3;
+    const x = cx + sp[0] + n * 2.2, z = cz + sp[1] + n * 0.6, yaw0 = j === 0 ? camAz(s, i, k) * 0.85 : Math.max(-0.5, Math.min(0.5, -sp[0] * 0.1)) + (hash(i + j) - 0.5) * 0.3;
     const p = act(c, cm.action, u, d, t, x, z, yaw0, j, cm.mood); if (j === 0) hero = p; else if (j === 1) hero2 = p; });
   if (s.herd) herd(s.herd.animal, s.herd.action, u, t, cx, cz, hero, s.herd.count);
   const far = s.camera === "establishing" || s.camera === "wide", fx = far ? (hero[0] + cx) / 2 : hero[0], fz = far ? (hero[1] + cz) / 2 : hero[1];
@@ -261,9 +266,9 @@ function renderAt(t) {
   camera(s, i, k, [fx, fz], hero2);
   if (ef === "smoke" || ef === "explosion") { const boom = ef === "explosion";
     smoke.forEach((p, j) => { p.visible = true; const a = (j / smoke.length) * 6.283, e = boom ? smooth(cl(u / 1.2)) : 1, rise = boom ? 0 : (t * 0.8 + hash(j) * 8) % 8;
-      p.position.set(cx + (boom ? Math.cos(a) * (2 + 7 * e) : -6 + hash(j) * 3 + Math.sin(t + j) * 0.5), boom ? 1 + hash(j) * 5 * e : 1 + rise * 1.6, cz - 8 + (boom ? Math.sin(a) * 4 * e : hash(j * 3) * 2));
-      p.scale.setScalar(boom ? 1 + 2.6 * e : 0.6 + rise * 0.35); p.rotation.set(t * 0.2 + j, t * 0.1, 0); });
-    if (boom && u < 0.5) { fire.visible = true; fire.position.set(cx, 2, cz - 8); fire.scale.setScalar(1 + 8 * u); } }
+      p.position.set(cx + (boom ? Math.cos(a) * (2 + 7 * e) : -6 + hash(j) * 3 + Math.sin(t + j) * 0.5), boom ? 1 + hash(j) * 5 * e : 1 + rise * 1.6, cz - 16 + (boom ? Math.sin(a) * 4 * e : hash(j * 3) * 3));
+      p.scale.setScalar(boom ? 1 + 2.2 * e : 0.5 + rise * 0.25); p.rotation.set(t * 0.2 + j, t * 0.1, 0); });
+    if (boom && u < 0.5) { fire.visible = true; fire.position.set(cx, 2, cz - 16); fire.scale.setScalar(1 + 8 * u); } }
   if (ef === "rain" || ef === "snow" || ef === "confetti") particles(ef, t, fx, fz);
   light(fx, fz, ef === "night" ? 0.22 : 1, ef === "dusk" ? 0.6 : 0, ef === "night" ? 3 : 0);
   G.render();

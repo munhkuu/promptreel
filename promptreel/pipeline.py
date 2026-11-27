@@ -9,7 +9,11 @@ import json
 import pathlib
 import re
 
-from . import audio, build, plan as planmod, render as rendermod, script as scriptmod, voice as voicemod
+from . import audio, build
+from . import plan as planmod
+from . import render as rendermod
+from . import script as scriptmod
+from . import voice as voicemod
 
 
 def slugify(text: str) -> str:

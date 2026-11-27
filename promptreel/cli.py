@@ -10,7 +10,8 @@ import json
 import sys
 import time
 
-from . import __version__, config, doctor, llm as llmmod, pipeline
+from . import __version__, config, doctor, pipeline
+from . import llm as llmmod
 from .plan import SCHEMA, PlanError
 
 COMMANDS = {"make", "script", "plan", "voice", "build", "render", "doctor", "levels", "schema"}
