@@ -95,9 +95,18 @@ The `say` parts must add up to the script word for word; that is how shots get t
 
 Measured on the demo above (Ubuntu laptop, Intel integrated GPU, which headless Chrome can't use):
 
-RESULTS_TABLE
+| What | Measured |
+| --- | --- |
+| Script (Claude via `--llm claude-cli`) | 745 characters, 7 s |
+| Scene plan | 12 shots, valid on the first try, 33 s |
+| Voice (Kokoro `am_michael`, CPU) | 124 words, 47.4 s of speech, not time-stretched; 90 s to generate on the first run (includes a one-time model download) |
+| Music in the mix | 12.0 dB under the voice |
+| Sound effects | 4 hits (thud, drum, whoosh, bell), 18.2–19.2 dB under the voice, at least 8 s apart |
+| Measured on the final MP4 | speech is 11.9 dB above the music-only pauses |
+| Render | 1449 frames (48.3 s at 30 fps) in 32 min: about 1.3 s per frame in software WebGL |
+| Tests | 39 unit tests in ~5 s; the end-to-end test (fake LLM + fake voice, renders a 5 s clip at 10 fps) takes ~2 min |
 
-- **Rendering is slow without a GPU.** Headless Chrome falls back to software WebGL here, so a 50 s video takes RENDER_MINUTES minutes. Use `--end` for previews.
+- **Rendering is slow without a GPU.** Headless Chrome falls back to software WebGL here, so a 50 s video takes about half an hour. Use `--end` for previews.
 - **The LLM can get facts wrong.** The script prompt asks for well-documented facts and to flag legends, but check before you post.
 - **Characters are generic.** They are block people with colours, hats and props from a fixed list, not likenesses. Lip-sync is a simple mouth flap.
 - **English first.** Kokoro has other languages (`kokoro:ef_dora`, `kokoro:jf_alpha`, …) but the script prompt and caption fonts are tuned for English.

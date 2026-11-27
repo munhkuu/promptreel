@@ -23,7 +23,7 @@ def slugify(text: str) -> str:
 
 class Job:
     def __init__(self, out_dir: str | pathlib.Path):
-        self.dir = pathlib.Path(out_dir)
+        self.dir = pathlib.Path(out_dir).resolve()
 
     @classmethod
     def new(cls, topic: str, seconds: float, voice: str, out_root="out", slug: str | None = None) -> "Job":
