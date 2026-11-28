@@ -21,11 +21,40 @@ class VoiceError(RuntimeError):
     pass
 
 
+ESPEAK_MAX_PATH = 150  # espeak-ng keeps its data path in a 160-byte buffer and exits if it is longer
+
+
+def short_espeak_path() -> None:
+    """When the venv lives in a deep folder, espeak-ng (Kokoro's fallback) can't open its data and exits the process.
+    Use a copy (~19 MB, made once) in ~/.cache/promptreel instead; a symlink doesn't work because phonemizer resolves it."""
+    try:
+        import espeakng_loader
+        from phonemizer.backend.espeak.wrapper import EspeakWrapper
+    except ImportError:
+        return
+    real = pathlib.Path(espeakng_loader.get_data_path())
+    if len(str(real)) < ESPEAK_MAX_PATH:
+        return
+    import shutil
+    copy = pathlib.Path.home() / ".cache" / "promptreel" / f"espeak-ng-data-{getattr(espeakng_loader, '__version__', 'x')}"
+    if len(str(copy)) >= ESPEAK_MAX_PATH:
+        raise VoiceError(f"espeak-ng can't use data paths this long ({real}); install promptreel in a shorter folder")
+    if not (copy / "phontab").exists():
+        tmp = copy.with_name(copy.name + ".tmp")
+        shutil.rmtree(tmp, ignore_errors=True)
+        shutil.copytree(real, tmp)
+        shutil.rmtree(copy, ignore_errors=True)
+        tmp.rename(copy)
+    EspeakWrapper.set_data_path(str(copy))
+
+
 def kokoro_tts(text: str, voice: str, speed: float = 1.0):
     try:
+        import misaki.espeak  # noqa: F401  (sets espeak's data path on import; we may override it below)
         from kokoro import KPipeline
     except ImportError as e:
         raise VoiceError('Kokoro is not installed. Run: pip install "promptreel[kokoro]"  (see `promptreel doctor`)') from e
+    short_espeak_path()
     lang = voice[0] if voice[:1] in "abefhijpz" else "a"  # am_/af_ = American English, bm_/bf_ = British
     pipe = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M")
     chunks, tokens, offset, sr = [], [], 0.0, 24000
